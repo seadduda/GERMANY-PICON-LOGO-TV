@@ -1,0 +1,60 @@
+https://learn.microsoft.com/de-de/windows-server/storage/file-server/smb-signing?tabs=group-policy
+
+gpedit.msc
+
+
+
+Führen Sie die folgenden Schritte aus, um die SMB-Signatur in der Gruppenrichtlinie zu aktivieren:
+
+    Wählen Sie Start aus, geben Sie gpedit.msc ein, und drücken Sie dann die EINGABETASTE.
+
+    Navigieren Sie im Editor für lokale Gruppenrichtlinien zu Computerkonfiguration\Windows-Einstellungen\Sicherheitseinstellungen\Lokale Richtlinien\Sicherheitsoptionen aus.
+
+    Öffnen Sie Microsoft-Netzwerk (Client): Kommunikation digital signieren (immer), und wählen Sie Aktiviert und dann OK aus.
+
+dann geht es in win 10 auch nicht
+
+in features smb aus schalten hat keinen einflus
+
+-------------------------------
+
+https://learn.microsoft.com/en-us/windows-server/storage/file-server/enable-insecure-guest-logons-smb2-and-smb3?tabs=group-policy
+
+https://learn.microsoft.com/de-de/windows-server/storage/file-server/enable-insecure-guest-logons-smb2-and-smb3?tabs=group-policy
+
+
+--------------------------------
+
+https://www.windowspro.de/wolfgang-sommergut/gruppenrichtlinien-windows-11-24h2-81-neue-einstellungen-fuer-smb-updates-drucken
+
+----------------------------------
+
+https://www.reddit.com/r/unRAID/comments/1hhl28h/windows_11_24h2_and_cannot_login_smb_without/?tl=de
+
+Wenn Sie Windows 11 HOME (24H2) haben, fügen Sie Folgendes in PowerShell ein (als Administrator ausführen):
+
+Set-SmbClientConfiguration -RequireSecuritySignature $false
+
+Set-SmbClientConfiguration -EnableInsecureGuestLogons $true
+
+---------------------------------
+
+power shell admin
+
+get-smbclientconfiguration
+
+get-smbserverconfiguration
+
+----------------------------------
+Überwachen unsicherer Gastanmeldungen
+
+Sobald die Richtlinie für unsichere Gastanmeldungen aktiviert ist, werden diese Ereignisse in der Ereignisanzeige erfasst. Führen Sie die folgenden Schritte aus, um diese Protokolle anzuzeigen:
+
+    Klicken Sie mit der rechten Maustaste auf Start und wählen Sie Ereignisanzeige aus.
+    Navigieren Sie im linken Bereich zu Anwendungen und Dienstprotokolle\Microsoft\Windows\SMBClient\Sicherheit.
+
+Im mittleren Bereich können Sie die folgenden Ereignisinformationen überprüfen:
+
+--------------------------
+
+Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters | ForEach-Object {Get-ItemProperty $_.pspath}
